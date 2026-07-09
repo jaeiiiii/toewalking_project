@@ -21,6 +21,11 @@ export default function App() {
   const wearTimeSec = data?.wearTimeSec ?? 0;
   const successRate = data?.successRate ?? 0;
 
+  const ratioR = data?.ratioR ?? 0;
+  const toePercent = data?.toePercent ?? 0;
+  const midPercent = data?.midPercent ?? 0;
+  const heelPercent = data?.heelPercent ?? 0;
+
   // 한 발 기준 6개 센서 (앞꿈치 2 + 중족 2 + 뒤꿈치 2)
   // "Left/Right"는 왼발/오른발이 아니라, 같은 발 안에서 안쪽/바깥쪽 센서 위치를 뜻함 (보고서 2.3.3 FSR 배치도 기준)
   const toeOuter = data?.pressure?.toeLeft ?? 0;   // FSR1 (GPIO32)
@@ -113,6 +118,19 @@ export default function App() {
             <span>앞꿈치 합: {toeOuter + toeInner}</span>
             <span>뒤꿈치 합: {heelOuter + heelInner}</span>
           </div>
+          <div style={{ textAlign: "center", marginTop: "12px", fontSize: "16px" }}>
+  <span style={{ color: ratioR > 2 ? "#ef5350" : ratioR <= 1.3 ? "#4caf50" : "#ff9800", fontWeight: "bold" }}>
+    Toe:Heel = {ratioR >= 999 ? "N/A" : ratioR.toFixed(2)} : 1
+  </span>
+  <div style={{ fontSize: "13px", color: "#aaa", marginTop: "4px" }}>
+    Toe={toePercent}% Mid={midPercent}% Heel={heelPercent}%
+  </div>
+  {ratioR > 2 && (
+    <div style={{ color: "#ef5350", fontSize: "13px", marginTop: "4px" }}>
+      ⚠ Toe Walking 감지 중
+    </div>
+  )}
+</div>
         </div>
 
         {/* 그래프 */}
