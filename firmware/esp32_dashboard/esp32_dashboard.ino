@@ -72,8 +72,12 @@ void readSensorsAndEvaluate() {
 
   int pFore = toeLeftRaw + toeRightRaw;
   int pHeel = heelLeftRaw + heelRightRaw;
-  // 0으로 나누기 방지 (뒤꿈치 압력이 0에 가까우면 매우 큰 값이 되도록)
-  currentRatioR = pHeel > 0 ? (float)pFore / (float)pHeel : 999.0;
+  int totalPressure = pFore + pHeel;
+
+  const int MIN_PRESSURE_THRESHOLD = 5;  // 인솔에 압력이 거의 없을 때(안 밟았을 때) 오작동 방지
+
+  // 압력 자체가 거의 없으면 (아무것도 안 밟으면) "정상"으로 처리, 999로 착각하지 않게 함
+  currentRatioR =  (totalPressure < MIN_PRESSURE_THRESHOLD) ? 0.0 : (pHeel > 0 ? (float)pFore / (float)pHeel : 999.0);
 
   unsigned long now = millis();
   unsigned long dt = now - lastSampleMs;
