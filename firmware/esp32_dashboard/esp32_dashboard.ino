@@ -145,6 +145,20 @@ void handleData() {
   server.send(200, "application/json", output);
 }
 
+void handleReset() {
+  detectionCount = 0;
+  normalTimeMs = 0;
+  consecutiveOverThreshold = 0;
+  isDetected = false;
+  historyIndex = 0;
+  historyCount = 0;
+  startTimeMs = millis();
+  lastSampleMs = millis();
+
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", "{\"status\":\"reset ok\"}");
+}
+
 void setup() {
   Serial.begin(115200);
 
@@ -159,6 +173,7 @@ void setup() {
   Serial.println(WiFi.softAPIP()); // 보통 192.168.4.1
 
   server.on("/data", handleData);
+  server.on("/reset", handleReset);
   server.begin();
 
   startTimeMs = millis();
