@@ -98,7 +98,11 @@ void readSensorsAndEvaluate() {
         digitalWrite(PIN_VIBRATION, LOW); // 정상 복귀 시 진동 정지
       }
       isDetected = false;
+      // 실제로 압력이 가해졌을 때만 "정상 보행 시간"으로 인정
+      // (인솔을 안 신었거나 발을 뗀 상태는 성공률 계산에서 제외)
+      if (totalPressure >= MIN_PRESSURE_THRESHOLD) {
       normalTimeMs += dt;
+      }
     }
   }
 
@@ -110,7 +114,7 @@ void readSensorsAndEvaluate() {
 
 void handleData() {
   unsigned long wearTimeSec = (millis() - startTimeMs) / 1000;
-  int successRate = 100;
+  int successRate = 0;
   if (wearTimeSec > 0) {
     successRate = min(100, (int)((normalTimeMs / 1000.0 / wearTimeSec) * 100));
   }
