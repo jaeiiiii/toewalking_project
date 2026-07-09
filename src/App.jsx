@@ -45,6 +45,18 @@ export default function App() {
         {isConnected ? "● 인솔 연결됨" : `● 연결 안 됨 ${error ? `(${error})` : ""}`}
       </div>
 
+<div style={{ textAlign: "center", marginBottom: "16px" }}>
+        <button
+          onClick={() => fetch("http://192.168.4.1/reset")}
+          style={{
+            background: "#ef5350", color: "white", border: "none",
+            padding: "8px 16px", borderRadius: "8px", cursor: "pointer"
+          }}
+        >
+          🔄 데이터 초기화
+        </button>
+      </div>
+
       {/* 상단 카드 3개 */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "20px", marginTop: "20px" }}>
         <div style={{ background: "#1e2130", borderRadius: "12px", padding: "20px" }}>
