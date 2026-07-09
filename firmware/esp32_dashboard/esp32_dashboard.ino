@@ -115,6 +115,18 @@ void handleData() {
     successRate = min(100, (int)((normalTimeMs / 1000.0 / wearTimeSec) * 100));
   }
 
+int pFore = toeLeftRaw + toeRightRaw;
+int pHeel = heelLeftRaw + heelRightRaw;
+int pMid = midLeftRaw + midRightRaw;
+int totalPressure = pFore + pHeel + pMid;
+
+int toePercent = 0, midPercent = 0, heelPercent = 0;
+if (totalPressure > 0) {
+  toePercent = (int)((float)pFore / totalPressure * 100);
+  midPercent = (int)((float)pMid / totalPressure * 100);
+  heelPercent = (int)((float)pHeel / totalPressure * 100);
+}
+
   // JSON 크기 여유있게 (history 60개 포함) 잡음
   StaticJsonDocument<4096> doc;
 
@@ -131,6 +143,10 @@ void handleData() {
   doc["detectionCount"] = detectionCount;
   doc["wearTimeSec"] = wearTimeSec;
   doc["successRate"] = successRate;
+
+  doc["toePercent"] = toePercent;
+  doc["midPercent"] = midPercent;
+  doc["heelPercent"] = heelPercent;
 
   JsonArray historyArr = doc["history"].to<JsonArray>();
   // 오래된 것부터 순서대로 뽑아서 그래프가 시간 순으로 그려지게 함
